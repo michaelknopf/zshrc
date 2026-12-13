@@ -2,14 +2,11 @@ user_preferences:
   aws_all_profiles:
   - infra-sso-admin
   - test-sso-admin
-  - play-sso-admin
   aws_default_access_level:
     mgmt: admin
     security: admin
     infra: admin
     test: admin
-    play: admin
-    stage: admin
     prod: admin
     dns: admin
   aws_all_account_levels:
@@ -25,10 +22,6 @@ user_preferences:
     - read
     - power
     - admin
-    play:
-    - read
-    - power
-    - admin
     prod:
     - read
     - power
@@ -38,7 +31,6 @@ user_preferences:
   - ecr
 codeartifact:
   account: infra
-  profile_override: infra-device-read
   repos:
   - name: pypi-test
     tools:
@@ -67,7 +59,6 @@ codeartifact:
     - swift
 ecr:
   account: infra
-  profile_override: infra-device-read
 deploy:
   repos:
   - name: flock
@@ -89,6 +80,6 @@ deploy:
   - name: harbor
     path: ~/code/github/savi/harbor
 slack:
-  profile_override: test-device-elevated
+  profile_override: test-sso-power
   display_name: Michael Knopf
   icon_emoji: ':rick-drool:'
