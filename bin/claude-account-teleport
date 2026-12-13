@@ -9,9 +9,11 @@ Guide: "Moving Sessions Between Accounts" in Engineering Docs (Notion).
 
 Subcommands:
   list                     Account scopes on this Mac and their open sessions.
-  copy-records FROM TO     Copy FROM's open session records into TO. App must be quit.
-  restore-groups FROM TO   Recreate FROM's sidebar groups for TO's copies. App must be running on TO.
-  enable-rc SCOPE          Turn on Remote Control for SCOPE's open sessions. App must be running on SCOPE.
+  copy-records FROM TO [SESSION...]   Copy FROM's open session records into TO. App must be quit.
+  restore-groups FROM TO              Recreate FROM's sidebar groups for TO's copies. App must be running on TO.
+  enable-rc SCOPE [SESSION...]        Turn on Remote Control for SCOPE's open sessions. App must be running on SCOPE.
+
+SESSION is a prefix of a session's CLI id (as `list` prints it); with none, every open session is used.
 
 A scope is `<account-id>/<org-id>` under claude-code-sessions/; any unique prefix of it works. Records are plain files, but groups and per-session Remote Control are
 not: the app reverts file edits to groups and ignores the record's Remote Control flag. Those
@@ -48,6 +50,9 @@ class Session:
     title: str
     cwd: str
     path: str
+
+    def matches(self, prefixes: list[str]) -> bool:
+        return not prefixes or any(self.cli_session_id.startswith(p) for p in prefixes)
 
 
 class Scope:
@@ -195,14 +200,18 @@ def cmd_copy_records(args):
     if app_running():
         sys.exit('quit the Claude app first (⌘Q)')
     src, dst = Scope.resolve(args.src), Scope.resolve(args.dst)
-    present = {s.cli_session_id for s in dst.open_sessions()}
-    for s in src.open_sessions():
-        if s.cli_session_id in present:
-            continue
+    dst_ids = {s.cli_session_id: s.record_id for s in dst.open_sessions()}
+    to_copy = [s for s in src.open_sessions() if s.matches(args.sessions) and s.cli_session_id not in dst_ids]
+    new_ids = {s.record_id: f'local_{uuid.uuid4()}' for s in to_copy}
+    new_ids |= {s.record_id: dst_ids[s.cli_session_id] for s in src.open_sessions() if s.cli_session_id in dst_ids}
+    for s in to_copy:
         d = json.load(open(s.path))
         for k in DROP_FIELDS:
             d.pop(k, None)
-        d['sessionId'] = f'local_{uuid.uuid4()}'
+        d['sessionId'] = new_ids[s.record_id]
+        parent = d.get('spawnedFrom') or {}
+        if parent.get('sessionId') in new_ids:  # keeps a child nested under its parent's copy
+            parent['sessionId'] = new_ids[parent['sessionId']]
         json.dump(d, open(f"{dst.dir}/{d['sessionId']}.json", 'w'), indent=2)
         print(f'copied  {s.title}')
 
@@ -229,7 +238,7 @@ def cmd_enable_rc(args):
     if not app_running():
         sys.exit('open the Claude app first')
     ui = ClaudeUI()
-    titles = sorted({s.title for s in Scope.resolve(args.scope).open_sessions()})
+    titles = sorted({s.title for s in Scope.resolve(args.scope).open_sessions() if s.matches(args.sessions)})
     for title in titles:
         if not ui.open_session(title):
             print(f'{"not in sidebar":12} {title}')
@@ -251,9 +260,12 @@ def main():
         sp = sub.add_parser(name)
         sp.add_argument('src', metavar='FROM')
         sp.add_argument('dst', metavar='TO')
+        if name == 'copy-records':
+            sp.add_argument('sessions', metavar='SESSION', nargs='*')
         sp.set_defaults(fn=fn)
     sp = sub.add_parser('enable-rc')
     sp.add_argument('scope', metavar='SCOPE')
+    sp.add_argument('sessions', metavar='SESSION', nargs='*')
     sp.set_defaults(fn=cmd_enable_rc)
     args = p.parse_args()
     args.fn(args)
