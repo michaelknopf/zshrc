@@ -632,11 +632,23 @@ accounts:
         labels:
           - marketing
         archive: true
+      # Never matched: Twilio sends from no-reply@ (hyphenated). Kept for the record; the
+      # no-reply@twilio.com filter below replaces it.
       - criteria:
           from: noreply@twilio.com
           subject: account has been recharged
         labels:
           - Receipt
+      - criteria:
+          from: no-reply@twilio.com
+          subject: '"Your Twilio account has been"'
+        labels:
+          - Receipt
+      - criteria:
+          from: no-reply@twilio.com
+          subject: '"Twilio Verification Code"'
+        labels:
+          - Twilio/Verification
       - criteria:
           from: sales.us@jetbrains.com
           subject: Subscription Pack
@@ -1019,6 +1031,29 @@ accounts:
         labels:
           - AWS
         archive: true
+      # Every health@aws.com email also reaches Savi Alert as a notice (AWS Health via
+      # EventBridge), which is where it is handled. The per-subject health@aws.com filters
+      # above predate this catch-all and are now redundant, kept as a record.
+      - criteria:
+          from: health@aws.com
+        labels:
+          - AWS
+        archive: true
+        markRead: true
+      # AWS Budgets alerts also reach Savi Alert through its SNS intake.
+      - criteria:
+          from: no-reply@sns.amazonaws.com
+          subject: '"AWS Budgets"'
+        labels:
+          - quota alerts
+        archive: true
+        markRead: true
+      # Until Crashlytics is wired into Savi Alert.
+      - criteria:
+          from: firebase-noreply@google.com
+          subject: '"Crashlytics Velocity Alert"'
+        labels:
+          - Firebase/Stability
     sweep:
       label: Delayed Archive
       days: 7
@@ -1049,6 +1084,7 @@ accounts:
         - label:MaxMind
         - label:"Receipt/Failed Payments"
         - label:Calendar
+        - label:"Twilio/Verification"
 
         - label:"Firebase/Stability"
         - label:Linear
@@ -1137,4 +1173,64 @@ accounts:
         - { match: marlinkupapp.biz, bucket: cold-outreach }
         - { match: lemmyinc.com, bucket: cold-outreach }
         - { match: bigsamsamuelu@gmail.com, bucket: group-solicitation }
-      pending_filters: []
+        - { match: win@customer.io, bucket: stale-notice }
+        - { match: gsosa@salesforce.com, bucket: cold-outreach }
+        - { match: obproduction.com, bucket: group-solicitation }
+        - { match: virtualinternshipscareer.com, bucket: cold-outreach }
+        - { match: endorsedailabs.com, bucket: cold-outreach }
+        - { match: notify@updates.notion.com, bucket: stale-notice }
+        - { match: burnerscale.com, bucket: group-solicitation }
+        - { match: lunam.biz, bucket: group-solicitation }
+        - { match: apify.com, bucket: vendor-drip }
+        - { match: campaign.eventbrite.com, bucket: vendor-drip }
+        - { match: tryoptohub.com, bucket: cold-outreach }
+        - { match: tryhopscotchlabs.com, bucket: cold-outreach }
+        - { match: cryptolegal.uk, bucket: group-solicitation }
+        - { match: onboardparaform.com, bucket: cold-outreach }
+        - { match: privacy@revenuecat.com, bucket: vendor-drip }
+        - { match: notifications@console.jetbrains.cloud, bucket: vendor-drip }
+        - { match: pathosnewslink.com, bucket: cold-outreach }
+        - { match: lend-tip.bond, bucket: cold-outreach }
+        - { match: pressplaycollective.com, bucket: group-solicitation }
+        - { match: googleads-noreply@google.com, bucket: vendor-drip }
+        - { match: analytics-noreply@google.com, bucket: vendor-drip }
+        - { match: usr-a5udy5ahjernpgr@user.luma-mail.com, bucket: vendor-drip }
+        - { match: noreply-analytics@google.com, bucket: stale-notice }
+        - { match: no-reply@rippling.com, bucket: stale-notice }
+        - { match: saxport.info, bucket: cold-outreach }
+        - { match: smartupsoftware.com, bucket: group-solicitation }
+        - { match: marlinktoolapp.biz, bucket: cold-outreach }
+        - { match: no-reply@twilio.com, bucket: stale-notice }
+        - { match: noreply@tm.openai.com, bucket: stale-notice }
+        - { match: no-reply@otter.ai, bucket: vendor-drip }
+        - { match: supportgo@enformion.com, bucket: vendor-drip }
+        - { match: em@em1.cloudflare.com, bucket: vendor-drip }
+        - { match: karri@updates.linear.app, bucket: vendor-drip }
+        - { match: swipesocialmedia.com, bucket: group-solicitation }
+        - { match: elitemediahouses.com, bucket: group-solicitation }
+        - { match: orderfrontier.com, bucket: cold-outreach }
+        - { match: lounge.ai, bucket: cold-outreach }
+        - { match: MarketResearch@insideapple.apple.com, bucket: vendor-drip }
+        - { match: updates.linear.app, bucket: vendor-drip }
+        - { match: truefoundry.com, bucket: vendor-drip }
+        - { match: announcements@figma.com, bucket: vendor-drip }
+      pending_filters:
+        - criteria: { from: win@customer.io, subject: "New sign in to your Customer.io account" }
+          labels: [updates]
+          archive: true
+          why: 7 threads with the same sign-in alert template
+          proposed: 2026-11-22
+        - criteria: { from: noreply@po.atlassian.net, subject: "subscription will be deactivated soon" }
+          labels: [marketing]
+          archive: true
+          why: 6 threads with the same deactivation-reminder template
+          proposed: 2026-12-08
+        - criteria: { from: hello@livekit.io, subject: "WebRTC participant minutes limit reached" }
+          labels: [quota alerts]
+          why: 4 threads with the same free-tier limit template, one per project
+          proposed: 2026-12-16
+        - criteria: { from: notify@updates.notion.com, subject: "A new device logged into your account" }
+          labels: [updates]
+          archive: true
+          why: 3 threads with the same new-device login template
+          proposed: 2026-12-18
