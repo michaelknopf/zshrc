@@ -4,7 +4,8 @@ set -euo pipefail
 echo "==> Authenticating Google Workspace CLI (gws)..."
 
 # gws auth login's default scope set omits gmail.settings.basic, which the
-# Gmail settings API (filters, forwarding, vacation) requires. --scopes replaces
+# Gmail settings API (filters, forwarding, vacation) requires, nor script.projects,
+# which `gmail-filters.py apps-script --push` needs. --scopes replaces
 # the default set rather than adding to it, so the full list must be enumerated.
 # Note: gws 0.22.5 still shows its interactive scope picker on login and does not
 # persist a selection, so gmail.settings.basic must be confirmed each time.
@@ -21,6 +22,7 @@ scopes=(
   https://www.googleapis.com/auth/gmail.modify
   https://www.googleapis.com/auth/gmail.settings.basic
   https://www.googleapis.com/auth/presentations
+  https://www.googleapis.com/auth/script.projects
   https://www.googleapis.com/auth/spreadsheets
   https://www.googleapis.com/auth/tasks
 )
