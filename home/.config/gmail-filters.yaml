@@ -1077,67 +1077,70 @@ accounts:
         labels:
           - Notion/Security
         archive: true
+    # Ramp's receipt scraper needs 7 days to see receipts. Everything else leaves after 3.
     sweep:
-      label: Delayed Archive
-      days: 7
-      queries:
-        - from:communications@ramp.com
-        - label:Receipt
-        - label:"Receipt/Meta Ads Receipt"
-        - label:"Receipt/Upcoming"
-        - label:"Receipt/Forwarded"
-        - label:Intercom
-        - label:"Telnyx/Payment"
-        - label:"Telnyx/Notices"
-        - label:"Telnyx/Orders"
-        - label:"Telnyx/Low Balance"
-        - label:"quota alerts"
-        - label:"Apple/App Review"
-        - label:GitHub
-        - label:"Firebase/Missing dSYM"
-        - label:"Google/Security"
-        - label:"Apple/TestFlight"
-        - label:"Figma/Comments"
-        - label:"Figma/Mentions"
-        - label:"Figma/Access"
-        - label:"Google Docs"
-        - label:"Google Drive/Shares"
-        - label:"Rippling/Tasks"
-        - label:"PostHog/Alerts"
-        - label:MaxMind
-        - label:"Receipt/Failed Payments"
-        - label:Calendar
-        - label:"Twilio/Verification"
-
-        - label:"Firebase/Stability"
-        - label:Linear
-        - label:"Google/Payments"
-        - label:Payroll
-        - label:Apple
-        - label:billing
-        - label:newsletters
-        - label:marketing
-        - label:updates
-        - label:"Meta Ads/Approvals"
-        - label:TestPyPI
-        - label:"Google/Play Console"
-        - label:AWS
-        - label:"PostHog/Deprecations"
-
-        - label:"Savi/moderation"
-
-        - label:"Savi/auth"
-        - label:"Town/marketing"
-        - label:"GitHub/gcp-tf"
-        - label:"Anthropic/Security"
-        - label:"Anthropic/Login Links"
-        - label:"Linear/Security"
-        - label:"GCP/Action Advised"
-        - from:CloudPlatform-noreply@google.com
-        - from:no-reply@sns.amazonaws.com subject:savi-ci
-        - from:admin@savisecurity.com subject:"[GitHub]"
-        - from:hello@savisecurity.com subject:"wrong number"
-        - label:"OpenRouter/Security"
+      - label: Delayed Archive/Receipts
+        days: 7
+        queries:
+          - from:communications@ramp.com
+          - label:Receipt
+          - label:"Receipt/Meta Ads Receipt"
+          - label:"Receipt/Upcoming"
+          - label:"Receipt/Forwarded"
+          - label:"Telnyx/Payment"
+          - label:"Receipt/Failed Payments"
+          - label:"Google/Payments"
+          - label:billing
+      - label: Delayed Archive
+        days: 3
+        queries:
+          - label:Intercom
+          - label:"Telnyx/Notices"
+          - label:"Telnyx/Orders"
+          - label:"Telnyx/Low Balance"
+          - label:"quota alerts"
+          - label:"Apple/App Review"
+          - label:GitHub
+          - label:"Firebase/Missing dSYM"
+          - label:"Google/Security"
+          - label:"Apple/TestFlight"
+          - label:"Figma/Comments"
+          - label:"Figma/Mentions"
+          - label:"Figma/Access"
+          - label:"Google Docs"
+          - label:"Google Drive/Shares"
+          - label:"Rippling/Tasks"
+          - label:"PostHog/Alerts"
+          - label:MaxMind
+          - label:Calendar
+          - label:"Twilio/Verification"
+          - label:"Firebase/Stability"
+          - label:Linear
+          - label:Payroll
+          - label:Apple
+          - label:newsletters
+          - label:marketing
+          - label:updates
+          - label:"Meta Ads/Approvals"
+          - label:TestPyPI
+          - label:"Google/Play Console"
+          - label:AWS
+          - label:"PostHog/Deprecations"
+          - label:"Savi/moderation"
+          - label:"Savi/auth"
+          - label:"Town/marketing"
+          - label:"GitHub/gcp-tf"
+          - label:"Anthropic/Security"
+          - label:"Anthropic/Login Links"
+          - label:"Linear/Security"
+          - label:"GCP/Action Advised"
+          - from:CloudPlatform-noreply@google.com
+          - from:no-reply@sns.amazonaws.com subject:savi-ci
+          - from:admin@savisecurity.com subject:"[GitHub]"
+          - from:hello@savisecurity.com subject:"wrong number"
+          - label:"OpenRouter/Security"
+          - label:"Savi/support"
+          - label:"Savi/hello"
     # Inbox triage state, read and written by /mk:inbox-triage. Must stay after `sweep:`.
     triage:
       min_age_hours: 12
