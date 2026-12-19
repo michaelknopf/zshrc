@@ -1054,6 +1054,29 @@ accounts:
           subject: '"Crashlytics Velocity Alert"'
         labels:
           - Firebase/Stability
+      - criteria:
+          from: win@customer.io
+          subject: '"New sign in"'
+        labels:
+          - Customer.io/Security
+        archive: true
+      - criteria:
+          from: noreply@po.atlassian.net
+          subject: '"subscription will be deactivated soon"'
+        labels:
+          - billing
+        archive: true
+      - criteria:
+          from: hello@livekit.io
+          subject: '"participant minutes limit reached"'
+        labels:
+          - quota alerts
+      - criteria:
+          from: notify@updates.notion.com
+          subject: '"A new device logged into your account"'
+        labels:
+          - Notion/Security
+        archive: true
     sweep:
       label: Delayed Archive
       days: 7
@@ -1214,23 +1237,4 @@ accounts:
         - { match: updates.linear.app, bucket: vendor-drip }
         - { match: truefoundry.com, bucket: vendor-drip }
         - { match: announcements@figma.com, bucket: vendor-drip }
-      pending_filters:
-        - criteria: { from: win@customer.io, subject: "New sign in to your Customer.io account" }
-          labels: [updates]
-          archive: true
-          why: 7 threads with the same sign-in alert template
-          proposed: 2026-11-22
-        - criteria: { from: noreply@po.atlassian.net, subject: "subscription will be deactivated soon" }
-          labels: [marketing]
-          archive: true
-          why: 6 threads with the same deactivation-reminder template
-          proposed: 2026-12-08
-        - criteria: { from: hello@livekit.io, subject: "WebRTC participant minutes limit reached" }
-          labels: [quota alerts]
-          why: 4 threads with the same free-tier limit template, one per project
-          proposed: 2026-12-16
-        - criteria: { from: notify@updates.notion.com, subject: "A new device logged into your account" }
-          labels: [updates]
-          archive: true
-          why: 3 threads with the same new-device login template
-          proposed: 2026-12-18
+      pending_filters: []
