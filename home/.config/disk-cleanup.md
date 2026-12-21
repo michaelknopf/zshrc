@@ -10,13 +10,14 @@ Patterns learned from past `/mk:disk-cleanup` runs. The user cleans aggressively
 - **Generated experiment output.** Eval and labeling traces (data-lab `private/data/**/traces.jsonl`, ~9 GB), trained model checkpoints and outputs (savi-sage `model.safetensors`).
 - **All Claude Code transcripts** in `~/.claude/projects`, not just old ones. Still skip the last 12 hours and `memory/` folders.
 - **Stale worktrees, whatever their PR state or uncommitted changes.** Last commit over 30 days ago in any repo; in data-lab, anything not touched today. Keep worktrees of work in progress, which the user names (for example the text protection studies). Keep local branches.
-
-- **One-off work folders in `~`.** Session exports and migrations (`~/claude-session-exports`), experiment folders (`~/savi-triage-experiment`).
+- **Research data in repos' gitignored `private/` folders and in `~/.savi-lab`,** inputs as well as outputs: corpora (`rows.jsonl`), study attachments, test datasets (scamwise-service `golden-dataset.zip`), Audacity projects of test calls (voice-agent `private/pirate_voice`). Leave the copies inside worktrees still in use.
+- **One-off work folders in `~`.** Session exports and migrations (`~/claude-session-exports`, `~/claude-session-migration`), experiment folders (`~/savi-triage-experiment`).
 - **Old screen recordings and test-call videos** in `~/Downloads` and `~/Documents`. Move them to Trash rather than `rm`.
 
 ## Keep
 
 - See the standing decisions in the command: simulators, Android, Xcode, app bundles, Chrome profile, Claude `vm_bundles`, `/private/var`.
+- Binaries of tools in use, such as `~/go/bin/mcp-grafana` (the Grafana MCP server).
 
 ## Still ask
 
