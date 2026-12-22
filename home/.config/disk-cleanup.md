@@ -8,7 +8,7 @@ Patterns learned from past `/mk:disk-cleanup` runs. The user cleans aggressively
 - **uv cache, even while `uv run` jobs are running.** Asked once (2026-12); the user said to prune anyway rather than wait.
 - **All unused Docker data, including named local dev database volumes** (`user-local_*` and the like). Resetting a local stack to an empty database is fine.
 - **Generated experiment output.** Eval and labeling traces (data-lab `private/data/**/traces.jsonl`, ~9 GB), trained model checkpoints and outputs (savi-sage `model.safetensors`).
-- **All Claude Code transcripts** in `~/.claude/projects`, not just old ones. Still skip the last 12 hours and `memory/` folders.
+- **Claude Code transcripts of archived sessions,** at any age, using the command's `prune-transcripts.py`.
 - **Stale worktrees, whatever their PR state or uncommitted changes.** Last commit over 30 days ago in any repo; in data-lab, anything not touched today. Keep worktrees of work in progress, which the user names (for example the text protection studies). Keep local branches.
 - **Research data in repos' gitignored `private/` folders and in `~/.savi-lab`,** inputs as well as outputs: corpora (`rows.jsonl`), study attachments, test datasets (scamwise-service `golden-dataset.zip`), Audacity projects of test calls (voice-agent `private/pirate_voice`). Leave the copies inside worktrees still in use.
 - **One-off work folders in `~`.** Session exports and migrations (`~/claude-session-exports`, `~/claude-session-migration`), experiment folders (`~/savi-triage-experiment`).
@@ -16,6 +16,8 @@ Patterns learned from past `/mk:disk-cleanup` runs. The user cleans aggressively
 
 ## Keep
 
+- **Transcripts of every unarchived Claude session, in any account, however old.** A 2026-12 run deleted them, and 15 open sessions lost their conversations for good.
+- **Claude's session notes** (`~/Library/Application Support/Claude/side-session-notes`). They hold journals and to-do lists that exist nowhere else.
 - See the standing decisions in the command: simulators, Android, Xcode, app bundles, Chrome profile, Claude `vm_bundles`, `/private/var`.
 - Binaries of tools in use, such as `~/go/bin/mcp-grafana` (the Grafana MCP server).
 
