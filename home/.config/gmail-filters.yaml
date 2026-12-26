@@ -1241,4 +1241,17 @@ accounts:
         - { match: updates.linear.app, bucket: vendor-drip }
         - { match: truefoundry.com, bucket: vendor-drip }
         - { match: announcements@figma.com, bucket: vendor-drip }
-      pending_filters: []
+        - { match: startshorebase.com, bucket: cold-outreach }
+        - { match: thewilliamvale.com, bucket: vendor-drip }
+        - { match: privacy@cal.com, bucket: vendor-drip }
+      pending_filters:
+        - criteria: { from: noreply@campaign.eventbrite.com, subject: '"invited to"' }
+          labels: [marketing]
+          archive: true
+          why: 5 threads (3 archived by earlier runs), all the same event-invite template
+          proposed: 2026-12-26
+        - criteria: { from: notify@mail.notion.com, subject: '"pending request in Savi Security"' }
+          labels: [Notion]
+          archive: true
+          why: 3 weekly reminders of the same template; archiving hides requests to join the workspace
+          proposed: 2026-12-26
