@@ -1,6 +1,3 @@
-
-export VOLTA_HOME="$HOME/.volta"
-
 alias p=pnpm
 
 # Performance: Cache pnpm completion to avoid ~117ms eval on every shell startup

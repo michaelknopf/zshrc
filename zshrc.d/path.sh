@@ -22,7 +22,8 @@ ZSHRC_PATH_ARRAY=(
     "/bin"
     "/usr/sbin"
     "/sbin"
-    "$HOME/.volta/bin"
+    "$HOME/.local/share/mise/shims"   # Node and pnpm, at each repo's pinned version
+    "$HOME/.volta/bin"      # CLIs installed with Volta: firebase, pyright, mcp-remote
     "$PNPM_HOME"
     "$HOME/fvm/default/bin"
     "/opt/homebrew/opt/postgresql@16/bin"
