@@ -1077,6 +1077,12 @@ accounts:
         labels:
           - Notion/Security
         archive: true
+      - criteria:
+          from: noreply@campaign.eventbrite.com
+          subject: '"invited to"'
+        labels:
+          - marketing
+        archive: true
     sweep_script_id: 1seNFC2VXH4XIbfYzey-bTvHSCSSO1x7VulLgAQ8jClnpFRK4mGK-XyC5
     # Ramp's receipt scraper needs 7 days to see receipts. Everything else leaves after 3.
     sweep:
@@ -1241,4 +1247,7 @@ accounts:
         - { match: updates.linear.app, bucket: vendor-drip }
         - { match: truefoundry.com, bucket: vendor-drip }
         - { match: announcements@figma.com, bucket: vendor-drip }
+        - { match: startshorebase.com, bucket: cold-outreach }
+        - { match: thewilliamvale.com, bucket: vendor-drip }
+        - { match: privacy@cal.com, bucket: vendor-drip }
       pending_filters: []
