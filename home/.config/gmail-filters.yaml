@@ -4,7 +4,7 @@
 # Installed to ~/.config/gmail-filters.yaml; the script also honors $GMAIL_FILTERS_CONFIG.
 #
 # Multi-account: keyed by the managed email address under `accounts`. The script reads the
-# active account from `gws auth status` and applies ONLY that account's stanza, so filters
+# account gcloud is signed in to and applies ONLY that account's stanza, so filters
 # can never land in the wrong mailbox. To manage another address, add a sibling stanza.
 #
 # Each filter: criteria (Gmail filter criteria — from/to/subject/query/...), labels (1+,
