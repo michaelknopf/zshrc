@@ -1250,4 +1250,7 @@ accounts:
         - { match: startshorebase.com, bucket: cold-outreach }
         - { match: thewilliamvale.com, bucket: vendor-drip }
         - { match: privacy@cal.com, bucket: vendor-drip }
+        - { match: monarchbenefits.com, bucket: cold-outreach }
+        - { match: uvranzo.com, bucket: cold-outreach }
+        - { match: ab180.co, bucket: cold-outreach }
       pending_filters: []
